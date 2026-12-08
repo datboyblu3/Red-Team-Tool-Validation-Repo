@@ -1,0 +1,16 @@
+# Enable only on matching sensor after review. Paths are illustrative.
+
+[monitor:///var/log/suricata/eve.json]
+disabled = 1
+index = rttav_suricata
+sourcetype = rttvr:suricata:json
+
+[monitor:///var/log/snort/alert_json.txt]
+disabled = 1
+index = rttav_snort
+sourcetype = rttvr:snort:json
+
+[monitor:///opt/zeek/logs/current/conn.log]
+disabled = 1
+index = rttav_zeek
+sourcetype = rttvr:zeek:conn:json

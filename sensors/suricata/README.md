@@ -1,0 +1,3 @@
+# Suricata
+
+Use a dedicated passive capture NIC and approved rules. Merge [EVE fragment](eve.example.yml) into your installed configuration; configure capture interface according to the pinned version. Validate config using vendor-supported configuration test, then enable passive service only after confirming feed isolation. Forward `/var/log/suricata/eve.json` (or recorded equivalent) and preserve native logs. Confirm reference alert, flow records, timestamps, capture counters and rotation. Measure loss using counter deltas with reset detection and an independent reference count; do not divide cumulative counters across restarts. See TVR-006–008, 011, 014, 022 and 023. Use the local benign marker rule only for qualification, not as evidence of real threat coverage.

@@ -1,0 +1,5 @@
+# Evidence architecture
+
+Assign a range ID, profile revision, qualification ID and UTC run ID before each run. Record host identities, sensor versions, rule-set digests, clock offsets and packet-feed coverage. Collect endpoint records, sensor events, firewall decisions and bounded PCAP files; index metadata in Splunk and store raw files separately with access control and retention. An independent collector should write to a protected destination unreachable by workloads; preserve data before any target snapshot restoration. `snapshot: false` protects against normal Ludus rollback but is not immutable storage. Export and verify SHA-256 manifests; hashes do not prove authenticity without trusted custody, signatures or independent review. Record who collected, transferred and reviewed each artifact. Use approved encrypted transport, least privilege and retention policy. Never commit real evidence.
+
+See [manifest utility](../tools/README.md) and [evidence record](../templates/evidence-record.md).

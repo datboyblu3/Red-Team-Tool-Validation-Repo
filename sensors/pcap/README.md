@@ -1,0 +1,3 @@
+# Independent packet evidence
+
+Use a protected capture appliance and an approved passive feed. Capture only designated lab traffic during the bounded qualification window; set a file-size quota, rotation, access controls and retention policy before enabling. Record expected flows and sequence markers; compare independent source/receiver counts to captured packets and sensor counters. Record timestamp, interface, packet count, drop statistics and SHA-256 digest for each finalized capture. Stop and export evidence before rollback; never place raw PCAP in Git or index full payloads by default. For encrypted traffic, use metadata and authorized endpoint evidence; do not infer plaintext visibility. TVR-011, 017, 019, 023, 024.

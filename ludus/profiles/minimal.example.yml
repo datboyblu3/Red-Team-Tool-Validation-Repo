@@ -1,0 +1,102 @@
+# EXAMPLE ONLY: not deployable until placeholders, roles, policy and capture topology are reviewed.
+# Receiver port 9997 is illustrative; confirm actual certificate-validated receiver.
+ludus:
+- vm_name: '{{ range_id }}-splunk'
+  hostname: '{{ range_id }}-splunk'
+  template: ubuntu-22.04-x64-server-template
+  vlan: 30
+  ip_last_octet: 1
+  ram_gb: 16
+  cpus: 8
+  linux: true
+  testing:
+    snapshot: false
+    block_internet: true
+  roles:
+  - p4t12ick.ludus_ar_splunk
+- vm_name: '{{ range_id }}-win'
+  hostname: '{{ range_id }}-win'
+  template: win2022-server-x64-template
+  vlan: 20
+  ip_last_octet: 3
+  ram_gb: 8
+  cpus: 4
+  windows:
+    sysprep: false
+  testing:
+    snapshot: true
+    block_internet: true
+  roles:
+  - p4t12ick.ludus_ar_windows
+  role_vars:
+    ludus_ar_windows_splunk_ip: REPLACE_WITH_RANGE_SPLUNK_IP
+- vm_name: '{{ range_id }}-linux'
+  hostname: '{{ range_id }}-linux'
+  template: ubuntu-22.04-x64-server-template
+  vlan: 20
+  ip_last_octet: 2
+  ram_gb: 8
+  cpus: 4
+  linux: true
+  testing:
+    snapshot: true
+    block_internet: true
+  roles:
+  - p4t12ick.ludus_ar_linux
+  role_vars:
+    ludus_ar_linux_splunk_ip: REPLACE_WITH_RANGE_SPLUNK_IP
+- vm_name: '{{ range_id }}-analysis'
+  hostname: '{{ range_id }}-analysis'
+  template: ubuntu-22.04-x64-server-template
+  vlan: 10
+  ip_last_octet: 10
+  ram_gb: 8
+  cpus: 4
+  linux: true
+  testing:
+    snapshot: true
+    block_internet: true
+- vm_name: '{{ range_id }}-suricata'
+  hostname: '{{ range_id }}-suricata'
+  template: ubuntu-22.04-x64-server-template
+  vlan: 30
+  ip_last_octet: 11
+  ram_gb: 4
+  cpus: 4
+  linux: true
+  testing:
+    snapshot: false
+    block_internet: true
+- vm_name: '{{ range_id }}-zeek'
+  hostname: '{{ range_id }}-zeek'
+  template: ubuntu-22.04-x64-server-template
+  vlan: 30
+  ip_last_octet: 12
+  ram_gb: 8
+  cpus: 4
+  linux: true
+  testing:
+    snapshot: false
+    block_internet: true
+network:
+  inter_vlan_default: REJECT
+  external_default: REJECT
+  wireguard_vlan_default: REJECT
+  always_blocked_networks:
+  - REPLACE_WITH_MANAGEMENT_CIDR
+  - REPLACE_WITH_PRODUCTION_CIDR
+  rules:
+  - name: Proposed TLS telemetry from VLAN 10 to Splunk only
+    vlan_src: 10
+    vlan_dst: 30
+    ip_last_octet_dst: 1
+    protocol: tcp
+    ports: 9997
+    action: ACCEPT
+  - name: Proposed TLS telemetry from VLAN 20 to Splunk only
+    vlan_src: 20
+    vlan_dst: 30
+    ip_last_octet_dst: 1
+    protocol: tcp
+    ports: 9997
+    action: ACCEPT

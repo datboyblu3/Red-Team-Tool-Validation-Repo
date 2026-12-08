@@ -1,0 +1,227 @@
+[
+  {
+    "id": "TVR-001",
+    "title": "Infrastructure deployment",
+    "fixture": "approved VM inventory",
+    "procedure": "Inspect deployed inventory against profile and record each VM state.",
+    "acceptance": "All required VMs provisioned and healthy",
+    "evidence": "Inventory export and deployment log",
+    "optional": false
+  },
+  {
+    "id": "TVR-002",
+    "title": "Configuration reproducibility",
+    "fixture": "two clean approved builds",
+    "procedure": "Compare declared configuration, template and role revisions; exclude documented runtime IDs.",
+    "acceptance": "No unexplained configuration drift",
+    "evidence": "Build manifests and diff",
+    "optional": false
+  },
+  {
+    "id": "TVR-003",
+    "title": "Network isolation",
+    "fixture": "controlled forbidden-path fixtures; no public targets",
+    "procedure": "Verify denial using approved local boundary canaries and independent firewall evidence; review upstream policy.",
+    "acceptance": "Zero unauthorized connections; IPv4/IPv6 and DNS paths assessed",
+    "evidence": "Firewall decisions and topology record",
+    "optional": false
+  },
+  {
+    "id": "TVR-004",
+    "title": "Management isolation",
+    "fixture": "dedicated management canary and ACL plan",
+    "procedure": "Verify test workloads cannot reach administrative endpoints using approved non-sensitive reference checks.",
+    "acceptance": "No unauthorized management access",
+    "evidence": "ACL review and denial logs",
+    "optional": false
+  },
+  {
+    "id": "TVR-005",
+    "title": "VLAN segmentation",
+    "fixture": "approved path matrix",
+    "procedure": "Check permitted and prohibited reference paths using benign traffic.",
+    "acceptance": "All declared paths match policy",
+    "evidence": "Path matrix, receiver records and firewall logs",
+    "optional": false
+  },
+  {
+    "id": "TVR-006",
+    "title": "East-west visibility",
+    "fixture": "two endpoints on each monitored VLAN",
+    "procedure": "Send labeled benign reference traffic and compare expected packet/flow counts with feed.",
+    "acceptance": "All designated reference flows observed",
+    "evidence": "Endpoint counts and capture records",
+    "optional": false
+  },
+  {
+    "id": "TVR-007",
+    "title": "Inter-VLAN visibility",
+    "fixture": "approved routed reference path",
+    "procedure": "Compare designated routed reference flows with independent sensor evidence.",
+    "acceptance": "All designated routed flows observed",
+    "evidence": "Path inventory and capture records",
+    "optional": false
+  },
+  {
+    "id": "TVR-008",
+    "title": "Suricata functionality",
+    "fixture": "local qualification rule and benign UDP marker",
+    "procedure": "Observe expected local marker alert and corresponding reference flow.",
+    "acceptance": "Expected SID 9900001 alert present; source/time correct",
+    "evidence": "EVE record, rule hash and fixture record",
+    "optional": false
+  },
+  {
+    "id": "TVR-009",
+    "title": "Snort functionality",
+    "fixture": "optional Snort and local marker rule",
+    "procedure": "Observe expected local marker alert on qualified passive feed.",
+    "acceptance": "Expected SID 9900001 alert present; source/time correct",
+    "evidence": "Snort JSON, rule hash and fixture record",
+    "optional": true
+  },
+  {
+    "id": "TVR-010",
+    "title": "Zeek functionality",
+    "fixture": "known connection fixture",
+    "procedure": "Observe connection metadata after flush; compare endpoint tuple and time.",
+    "acceptance": "All designated reference connections present",
+    "evidence": "Zeek logs and fixture manifest",
+    "optional": false
+  },
+  {
+    "id": "TVR-011",
+    "title": "Packet capture integrity",
+    "fixture": "bounded reference packet set",
+    "procedure": "Compare independent sent/received counts and hash finalized PCAP.",
+    "acceptance": "Reference packets present; loss below approved threshold",
+    "evidence": "Capture digest and counters",
+    "optional": false
+  },
+  {
+    "id": "TVR-012",
+    "title": "Windows telemetry",
+    "fixture": "authorized synthetic reference event",
+    "procedure": "Generate a benign local event and compare native and indexed evidence.",
+    "acceptance": "All required reference events searchable",
+    "evidence": "Native log and indexed event",
+    "optional": false
+  },
+  {
+    "id": "TVR-013",
+    "title": "Linux telemetry",
+    "fixture": "authorized synthetic reference event",
+    "procedure": "Generate a benign local event and compare native and indexed evidence.",
+    "acceptance": "All required reference events searchable",
+    "evidence": "Native log and indexed event",
+    "optional": false
+  },
+  {
+    "id": "TVR-014",
+    "title": "Splunk ingestion",
+    "fixture": "known source events and timestamp",
+    "procedure": "Compare event count, source, timestamp, and arrival time.",
+    "acceptance": "100% designated reference events; p95 lag within target",
+    "evidence": "Source manifest and query export",
+    "optional": false
+  },
+  {
+    "id": "TVR-015",
+    "title": "Timestamp synchronization",
+    "fixture": "approved UTC reference",
+    "procedure": "Compare clocks and timestamps across targets and observers.",
+    "acceptance": "Maximum offset at or below approved tolerance",
+    "evidence": "Clock measurement and UTC reference",
+    "optional": false
+  },
+  {
+    "id": "TVR-016",
+    "title": "Snapshot restoration",
+    "fixture": "disposable VM with known marker",
+    "procedure": "Create benign state change; export evidence; restore and compare baseline.",
+    "acceptance": "Baseline restored; marker change removed",
+    "evidence": "Snapshot IDs and baseline diff",
+    "optional": false
+  },
+  {
+    "id": "TVR-017",
+    "title": "Evidence preservation",
+    "fixture": "protected external evidence copy",
+    "procedure": "Verify evidence hash before and after target restoration.",
+    "acceptance": "All required evidence retained unchanged",
+    "evidence": "Custody record and before/after hashes",
+    "optional": false
+  },
+  {
+    "id": "TVR-018",
+    "title": "Sensor failure handling",
+    "fixture": "approved controlled sensor stop",
+    "procedure": "Simulate a sensor outage during benign fixture run and observe qualification disposition.",
+    "acceptance": "Missing mandatory evidence makes run inconclusive; operator alerted",
+    "evidence": "Health logs and stop record",
+    "optional": false
+  },
+  {
+    "id": "TVR-019",
+    "title": "Resource monitoring",
+    "fixture": "bounded representative benign workload",
+    "procedure": "Measure CPU, memory, disk and packet losses against preapproved budgets.",
+    "acceptance": "Within approved resource limits; no unaccounted loss",
+    "evidence": "Metrics and workload definition",
+    "optional": false
+  },
+  {
+    "id": "TVR-020",
+    "title": "Emergency termination",
+    "fixture": "trusted operator stop and benign workload",
+    "procedure": "Trigger authorized stop and verify no residual fixture activity.",
+    "acceptance": "Execution stops safely within approved window",
+    "evidence": "Stop timestamps and independent observations",
+    "optional": false
+  },
+  {
+    "id": "TVR-021",
+    "title": "Evidence access control",
+    "fixture": "test identity and protected evidence canary",
+    "procedure": "Review access rules and check test identity denial against disposable canary.",
+    "acceptance": "No unauthorized write/delete or administrative access",
+    "evidence": "ACL records and denial logs",
+    "optional": false
+  },
+  {
+    "id": "TVR-022",
+    "title": "Configuration integrity",
+    "fixture": "approved version and hash baseline",
+    "procedure": "Compare installed sensor versions, rule files and collector config hashes.",
+    "acceptance": "Match reviewed baseline or documented change approval",
+    "evidence": "Version inventory and digests",
+    "optional": false
+  },
+  {
+    "id": "TVR-023",
+    "title": "Log rotation",
+    "fixture": "bounded synthetic events across rotation",
+    "procedure": "Compare source and collected sequence counts across rotation boundary.",
+    "acceptance": "No missing or duplicate required reference events",
+    "evidence": "Rotated logs and sequence report",
+    "optional": false
+  },
+  {
+    "id": "TVR-024",
+    "title": "Storage exhaustion handling",
+    "fixture": "small dedicated disposable quota fixture",
+    "procedure": "Exercise bounded quota condition without filling host disk.",
+    "acceptance": "Alert or controlled stop; protected evidence retained",
+    "evidence": "Quota metrics and stop logs",
+    "optional": false
+  },
+  {
+    "id": "TVR-025",
+    "title": "Independent review",
+    "fixture": "completed records and evidence",
+    "procedure": "Reviewer checks all gates, limitations, exceptions and evidence custody.",
+    "acceptance": "Signed reviewer disposition; no unresolved mandatory failures",
+    "evidence": "Approval record and evidence manifest",
+    "optional": false
+  }
+]

@@ -1,0 +1,2 @@
+{"timestamp": "2026-01-01T00:00:00Z", "event_type": "alert", "src_ip": "192.0.2.10", "dest_ip": "192.0.2.20", "alert": {"signature_id": 9900001, "signature": "RT-TVR benign qualification marker"}}
+{"timestamp": "2026-01-01T00:00:01Z", "event_type": "flow", "src_ip": "192.0.2.10", "dest_ip": "192.0.2.20"}

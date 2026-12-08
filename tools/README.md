@@ -1,0 +1,3 @@
+# Offline utilities
+
+Run from repository root with Python 3.10+. `check_fixtures.py` parses synthetic JSONL and validates expected event counts and marker fields. `check_qualification.py <results.json>` checks IDs, statuses, evidence references and reviewer fields; it does not inspect evidence or certify the environment. An incomplete or failed record returns 1; malformed input returns 2. `manifest.py <directory>` prints SHA-256, byte count and relative path for regular files, refusing symlinks; redirect to a location outside the evidence directory. Use finalized, access-controlled files; hashing live files cannot establish a stable snapshot. No network or root privileges required.

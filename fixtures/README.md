@@ -1,0 +1,3 @@
+# Offline synthetic fixtures
+
+These hand-authored JSON Lines files contain fictional events from documentation-only address space. They are not network captures, real alert output or executed tests. They exercise parsing and counts without infrastructure or network traffic. The offline check does not qualify sensor functionality. For live benign range qualification, use an approved local sender and receiver, a bounded UDP marker datagram containing `RTTVR-QUALIFICATION` on port 41000, and an independently recorded expected flow. Use only lab destinations and compare source/receiver evidence. The included signature is alert-only; no offensive behavior is simulated.

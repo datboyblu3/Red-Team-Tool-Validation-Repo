@@ -1,0 +1,49 @@
+[rttav_suricata]
+homePath = $SPLUNK_DB/rttav_suricata/db
+coldPath = $SPLUNK_DB/rttav_suricata/colddb
+thawedPath = $SPLUNK_DB/rttav_suricata/thaweddb
+
+[rttav_snort]
+homePath = $SPLUNK_DB/rttav_snort/db
+coldPath = $SPLUNK_DB/rttav_snort/colddb
+thawedPath = $SPLUNK_DB/rttav_snort/thaweddb
+
+[rttav_zeek]
+homePath = $SPLUNK_DB/rttav_zeek/db
+coldPath = $SPLUNK_DB/rttav_zeek/colddb
+thawedPath = $SPLUNK_DB/rttav_zeek/thaweddb
+
+[rttav_windows]
+homePath = $SPLUNK_DB/rttav_windows/db
+coldPath = $SPLUNK_DB/rttav_windows/colddb
+thawedPath = $SPLUNK_DB/rttav_windows/thaweddb
+
+[rttav_linux]
+homePath = $SPLUNK_DB/rttav_linux/db
+coldPath = $SPLUNK_DB/rttav_linux/colddb
+thawedPath = $SPLUNK_DB/rttav_linux/thaweddb
+
+[rttav_firewall]
+homePath = $SPLUNK_DB/rttav_firewall/db
+coldPath = $SPLUNK_DB/rttav_firewall/colddb
+thawedPath = $SPLUNK_DB/rttav_firewall/thaweddb
+
+[rttav_tool]
+homePath = $SPLUNK_DB/rttav_tool/db
+coldPath = $SPLUNK_DB/rttav_tool/colddb
+thawedPath = $SPLUNK_DB/rttav_tool/thaweddb
+
+[rttav_validation]
+homePath = $SPLUNK_DB/rttav_validation/db
+coldPath = $SPLUNK_DB/rttav_validation/colddb
+thawedPath = $SPLUNK_DB/rttav_validation/thaweddb
+
+[rttav_infrastructure]
+homePath = $SPLUNK_DB/rttav_infrastructure/db
+coldPath = $SPLUNK_DB/rttav_infrastructure/colddb
+thawedPath = $SPLUNK_DB/rttav_infrastructure/thaweddb
+
+[rttav_evidence]
+homePath = $SPLUNK_DB/rttav_evidence/db
+coldPath = $SPLUNK_DB/rttav_evidence/colddb
+thawedPath = $SPLUNK_DB/rttav_evidence/thaweddb

@@ -1,0 +1,1 @@
+alert udp any any -> any 41000 (msg:"RT-TVR benign qualification marker"; content:"RTTVR-QUALIFICATION"; sid:9900001; rev:1;)

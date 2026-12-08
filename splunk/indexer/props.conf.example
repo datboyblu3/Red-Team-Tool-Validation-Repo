@@ -1,0 +1,16 @@
+# Parsing/search tier as applicable; validate source timestamp parsing separately.
+
+[rttvr:suricata:json]
+SHOULD_LINEMERGE = false
+LINE_BREAKER = ([\r\n]+)
+KV_MODE = json
+
+[rttvr:snort:json]
+SHOULD_LINEMERGE = false
+LINE_BREAKER = ([\r\n]+)
+KV_MODE = json
+
+[rttvr:zeek:conn:json]
+SHOULD_LINEMERGE = false
+LINE_BREAKER = ([\r\n]+)
+KV_MODE = json

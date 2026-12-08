@@ -1,0 +1,13 @@
+# Merge into existing outputs list; do not replace full config.
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: eve.json
+      types:
+        - alert
+        - flow
+        - dns
+        - http
+        - tls
+        - stats

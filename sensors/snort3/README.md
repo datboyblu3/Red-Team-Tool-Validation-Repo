@@ -1,0 +1,3 @@
+# Snort 3 (optional)
+
+Install a reviewed Snort 3 build and matching DAQ. Attach the passive feed, load approved rules plus the [benign qualification rule](qualification.rules), and use JSON alert output (see [fragment](alert.example.lua)). Confirm `alert_json` availability, output path and fields against the installed build; actual file name can depend on invocation/configuration. Validate configuration before starting. Enable log forwarding only after file path and permissions are verified. Record reference alert and sensor health; no inline prevention in this release. TVR-009 applies when Snort is installed; otherwise an independent reviewer must authorize N/A.

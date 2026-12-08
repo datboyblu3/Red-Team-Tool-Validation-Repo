@@ -1,0 +1,3 @@
+# Security policy
+
+Use only authorized isolated laboratory resources. Deny external and inter-VLAN traffic unless expressly approved, block management and production networks at upstream boundaries, and do not treat a hypervisor as an absolute security boundary. Keep credentials, raw packet captures, real endpoint identifiers and tool binaries outside Git. Never introduce real secrets or production datasets. Stop tests on scope violation, unexplained traffic, evidence loss, or monitoring failure; quarantine, preserve evidence, and notify the designated owner. Report vulnerabilities privately through the organization's approved security channel (configure a contact before publishing). No security certification is implied.
